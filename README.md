@@ -84,6 +84,8 @@ The Java stack and the Next app use **different env files** — both must agree 
 
 **Sanity check:** `GET http://localhost:8080/api/auth/session` returns **200** + JSON before testing login in the browser. After changing **`frontend/.env.local`**, restart **`npm run dev`** (Next.js reads `NEXT_PUBLIC_*` at startup).
 
+**Frontend routes aligned with this README** (under `frontend/src/app/`): **`/login`** (sign-in default + OAuth + OAuth MFA challenge), **`/register`** (sign-up), **`/verify-otp`**, **`/forgot-password`**, **`/mfa-setup`**, **`/admin`** (calls `GET /api/admin/ping` for ADMIN / SUPER_ADMIN). All API calls use **`NEXT_PUBLIC_GATEWAY_URL`** and **`credentials: "include"`** (see `frontend/src/lib/auth-api.ts`).
+
 ---
 
 ## 4. Architecture (how a request moves)
